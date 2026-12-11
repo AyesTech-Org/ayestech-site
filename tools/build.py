@@ -856,7 +856,8 @@ def page_privacy() -> str:
 <li>Your settings (voice, language, speed, theme)</li>
 <li>A local diagnostic log used for troubleshooting</li>
 </ul>
-<p>Deleting the app removes all of it from your device.</p>"""),
+<p>Deleting the app removes all of it from your device.</p>
+<p><strong>iCloud sync (optional):</strong> if you turn on sync, your documents and reading progress are also stored in your own private iCloud account, so they appear on your other devices. This data lives in your iCloud, not on our servers, and we cannot access it.</p>"""),
         ("Voices, cloud narration and text recognition", """<p>On the free tier, speech is synthesised entirely on your device and no text ever leaves it.</p>
 <p><strong>Standard:</strong> narration uses AI voices that run entirely on your device — the text you listen to never leaves it. The voice files are downloaded once from our own storage (Cloudflare R2); these downloads send no document content.</p>
 <p><strong>Premium:</strong> when you use HD cloud voices, only the passage about to be spoken is sent over an encrypted connection (HTTPS) to our server, and from there to Google Cloud Text-to-Speech. In this transfer:</p>
@@ -874,19 +875,30 @@ def page_privacy() -> str:
         ("Usage analytics", """<p>To understand which features are used and where the app can be improved, the app sends anonymous usage events to Google Analytics for Firebase — for example which onboarding step was reached, how a document was added (file, scan, paste or web link), the document format and language, whether an optional rewarded ad was completed, and listening time in 5-minute steps.</p>
 <p>These events never contain the content, titles or file names of your documents, your name or your e-mail address. Firebase uses an app-instance identifier and general device information (model, OS version, country, language). In the EEA, the UK and Switzerland analytics runs only after you agree in the consent form, and it follows your choice (Google Consent Mode); you can change it any time in Settings › Ad Privacy Options.</p>
 <p>Google privacy practices: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · Firebase: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>"""),
-        ("Purchases", "<p>Subscriptions and top-ups are processed by Apple through the App Store. We never see, receive or store your payment details — we only learn whether your subscription is currently valid.</p>"),
+        ("Social features and your account", """<p>ListenFly's social features (username, friends, shared reading stats and badges) run on our own server, hosted on Google Cloud (Firestore, United States). To make them work, the app creates a random account ID on that server, tied to a cryptographic key kept on your device. No name, e-mail or phone number is needed. The server stores:</p>
+<ul>
+<li>Your random account ID and, if you pick one, your username</li>
+<li>Your friends, friend requests and people you have blocked</li>
+<li>Your subscription status (whether you have an active plan), shown as a badge to friends</li>
+<li>Reading stats and badges — <em>only</em> if you turn on sharing; all sharing is off by default</li>
+<li>If you link Sign in with Apple: a one-way digest of your Apple ID (never your name or e-mail), and a backup of your reading position per document (document name, page) so you can recover it on a new device</li>
+<li>Reports you send about other users (a fixed reason, no free text)</li>
+</ul>
+<p>The content of your documents is never sent. When you check whether a friend has the same document, only one-time salted fingerprints are exchanged, never titles or files. This data is used only to provide the social features; it is not used for advertising or sold.</p>
+<p><strong>Deleting your account:</strong> in the app, go to Settings › Delete My Account. Your account, username, friends, stats, badges and backups are deleted from our server right away, your link with friends is removed on their side too, and your Sign in with Apple token is revoked. Optionally you can also delete your documents and reading data from this device, iCloud and your other devices. Reports you sent remain as moderation records, with your identity removed.</p>"""),
+        ("Purchases", "<p>Subscriptions and top-ups are processed by Apple through the App Store. We never see, receive or store your payment details — we only learn whether your subscription is currently valid (used to unlock features and, for social features, your plan badge).</p>"),
         ("Camera and photos", "<p>The camera opens only when you use the “Scan” feature, solely to turn a page into text. The captured image is processed on your device and stays there.</p>"),
         ("Children", "<p>The app is not directed at children under 13 and does not knowingly collect data from them.</p>"),
-        ("Your rights", f"<p>Because there is no account and we hold no personal data about you, there is no user record to delete. For any GDPR or KVKK question, write to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>"),
+        ("Your rights", f"<p>You can delete your social account and everything stored with it at any time in Settings › Delete My Account, without contacting us. You can also ask us for a copy of your data, a correction or deletion, or object to processing under the GDPR or KVKK by writing to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>; include your username so we can find your record.</p>"),
         ("Changes", "<p>If this policy changes, the effective date above is updated and significant changes are announced in the app.</p>"),
     ]
     return legal_page(
         path="/pdf-reader/privacy/", eyebrow="Privacy policy", title="Privacy Policy",
         tagline="How ListenFly handles your data, explained plainly.",
-        meta="Effective: 21 August 2026 · Last updated: 26 November 2026",
-        summary="<strong>In short:</strong> ListenFly has no accounts, never uploads your books to our servers, and never sends the content or titles of your documents for analytics. Your library, progress and settings stay on your device. Only with Premium HD cloud voices is the text being spoken at that moment sent to our server to generate audio; on Standard and Premium, a scanned page can be sent for cloud text recognition if you choose that option.",
+        meta="Effective: 21 August 2026 · Last updated: 11 December 2026",
+        summary="<strong>In short:</strong> ListenFly never uploads your documents to our servers, and never sends the content or titles of your documents for analytics. Your library, progress and settings stay on your device (and, if you turn on sync, in your own iCloud). The social features use a random account with no name or e-mail, which you can delete any time in the app. Only with Premium HD cloud voices is the text being spoken at that moment sent to our server to generate audio; on Standard and Premium, a scanned page can be sent for cloud text recognition if you choose that option.",
         sections=sections,
-        description="ListenFly privacy policy: no accounts, documents stay on your device, what is sent for cloud narration and text recognition, advertising on the free tier, usage analytics, purchases, your rights.")
+        description="ListenFly privacy policy: documents stay on your device, social account and how to delete it, what is sent for cloud narration and text recognition, advertising on the free tier, usage analytics, purchases, your rights.")
 
 
 def page_terms() -> str:
