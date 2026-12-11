@@ -881,10 +881,10 @@ def page_privacy() -> str:
 <li>Your friends, friend requests and people you have blocked</li>
 <li>Your subscription status (whether you have an active plan), shown as a badge to friends</li>
 <li>Reading stats and badges — <em>only</em> if you turn on sharing; all sharing is off by default</li>
-<li>If you link Sign in with Apple: a one-way digest of your Apple ID (never your name or e-mail), and a backup of your reading position per document (document name, page) so you can recover it on a new device</li>
+<li>If you link Sign in with Apple: a one-way digest of your Apple ID (never your name or e-mail), and a backup of your reading position per document (a one-way file fingerprint and the page number only) so you can recover it on a new device</li>
 <li>Reports you send about other users (a fixed reason, no free text)</li>
 </ul>
-<p>The content of your documents is never sent. When you check whether a friend has the same document, only one-time salted fingerprints are exchanged, never titles or files. This data is used only to provide the social features; it is not used for advertising or sold.</p>
+<p>The content, titles and file names of your documents are never sent to our server; we cannot tell which documents you read. When you check whether a friend has the same document, only one-time salted fingerprints are exchanged, never titles or files. This data is used only to provide the social features; it is not used for advertising or sold.</p>
 <p><strong>Deleting your account:</strong> in the app, go to Settings › Delete My Account. Your account, username, friends, stats, badges and backups are deleted from our server right away, your link with friends is removed on their side too, and your Sign in with Apple token is revoked. Optionally you can also delete your documents and reading data from this device, iCloud and your other devices. Reports you sent remain as moderation records, with your identity removed.</p>"""),
         ("Purchases", "<p>Subscriptions and top-ups are processed by Apple through the App Store. We never see, receive or store your payment details — we only learn whether your subscription is currently valid (used to unlock features and, for social features, your plan badge).</p>"),
         ("Camera and photos", "<p>The camera opens only when you use the “Scan” feature, solely to turn a page into text. The captured image is processed on your device and stays there.</p>"),
