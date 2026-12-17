@@ -957,7 +957,7 @@ def page_privacy() -> str:
 
 def page_terms() -> str:
     sections = [
-        ("Acceptance", "<p>By downloading and using ListenFly, you agree to these Terms of Service. If you do not agree, please do not use the app.</p>"),
+        ("Acceptance", "<p>ListenFly is offered by Süleyman Eskil, trading as AyesTech (“AyesTech”, “we”, “us”).</p><p>By downloading and using ListenFly, you agree to these Terms of Service. If you do not agree, please do not use the app.</p>"),
         ("Purpose of the app", "<p>ListenFly is a tool for listening to documents you own or are legally entitled to access. The app hosts and distributes no copyrighted content — you are responsible for the rights to the documents you add.</p>"),
         ("Subscriptions and purchases", """<ul>
 <li>Standard and Premium subscriptions and top-up packages are purchased through your App Store account.</li>
@@ -966,14 +966,16 @@ def page_terms() -> str:
 <li>Manage or cancel anytime in Settings › (your name) › Subscriptions.</li>
 <li>One-time top-ups (30 min / 1h / 2h / 5h) are consumable, non-refundable and do not renew.</li>
 <li>Refund requests are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-<li>On-device voice listening is always unlimited and free on every tier.</li>
+<li>The free tier includes on-device AI voices for up to 1.5 hours a day; optional rewarded ads can add time. After the daily limit, listening continues with your device’s built-in voice.</li>
+<li>Listening with your device’s built-in voice is unlimited and free on every tier.</li>
 </ul>"""),
         ("Acceptable use", """<p>While using the app, you agree not to:</p>
 <ul>
 <li>Add copyrighted content you do not own or have no right to access</li>
 <li>Attempt to reverse-engineer the app or abuse the service (e.g. automated or excessive requests)</li>
 <li>Use the app for any unlawful purpose</li>
-</ul>"""),
+</ul>
+<p><strong>AI voices:</strong> voices powered by Supertonic 3 are subject to the use restrictions in Attachment A of the <a href="https://huggingface.co/Supertone/supertonic-3/blob/3cadd1ee6394adea1bd021217a0e650ede09a323/LICENSE">BigScience Open RAIL-M License</a>. You agree not to use the app, or any audio generated with these voices, in violation of those restrictions.</p>"""),
         ("Intellectual property", "<p>The app itself, its design and source code belong to AyesTech. Any documents and content you add to your library always remain yours — we claim no rights over them.</p>"),
         ("Disclaimer of warranty", "<p>The app is provided “as is”. No warranty, express or implied, is given that it will be uninterrupted or error-free; in particular, the accuracy of cloud-based text recognition (OCR) and narration depends on third-party services (Google Cloud Vision, Google Cloud Text-to-Speech).</p>"),
         ("Limitation of liability", "<p>To the extent permitted by applicable law, AyesTech is not liable for any indirect, incidental or consequential damages arising from use of the app.</p>"),
