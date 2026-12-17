@@ -24,6 +24,8 @@ EMAIL = "info@ayestech.com"
 PHONE = "+31 642 55 7383"
 PHONE_HREF = "tel:+31642557383"
 YEAR = _dt.date.today().year
+# Cookieless analytics; the token is public by design.
+CF_ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc7a018a9b0a40e58e73b73f1b0e297e"}'></script><!-- End Cloudflare Web Analytics -->"""
 
 # ---------------------------------------------------------------------------
 # Shell
@@ -345,6 +347,7 @@ def shell(*, title: str, description: str, path: str, body: str, extra_head: str
   </div>
 </footer>
 <script>{JS}</script>
+{CF_ANALYTICS}
 </body>
 </html>
 """
