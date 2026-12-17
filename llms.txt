@@ -1,0 +1,31 @@
+# AyesTech
+
+> AyesTech designs and builds AI-integrated hardware, firmware, cloud and mobile products for automotive, medical and industrial companies. It works from the Netherlands and serves clients across Europe, the United States and Canada.
+
+## Services
+
+- Applied AI integration: Speech, vision and language models embedded in real products – on the device where privacy and latency matter, in the cloud where scale matters.
+- Embedded & connectivity: Firmware, CAN-Bus, automotive Ethernet, secure communication and diagnostics for devices that must run reliably for years.
+- Cloud, web & mobile: Operator dashboards, companion apps and backend systems integrated with field devices and business workflows.
+- Hardware design & manufacturing: PCB, mechanical enclosure, DFM and supplier coordination for robust production.
+- Testing & compliance: Verification planning, traceability and support through certification milestones in regulated industries.
+- Dedicated engineering pods: Cross-functional squads that blend with your internal teams, tools and reporting cadence.
+
+## Pages
+
+- [Services](https://ayestech.com/services/): what AyesTech offers and the three engagement models
+- [Projects](https://ayestech.com/projects/): automotive electronics, medical devices and industrial IoT project areas, plus the ListenFly case study
+- [About](https://ayestech.com/about/): the company, its principles and leadership
+- [Contact](https://ayestech.com/contact/): how to start a project
+
+## ListenFly
+
+ListenFly is an iPhone app built and operated by AyesTech. It reads PDFs, e-books, Word files, web articles and scanned pages aloud with on-device AI voices in 35 languages.
+
+- [ListenFly product site](https://listenfly.ayestech.com/): full product site, feature tour and plans
+- [ListenFly at AyesTech](https://ayestech.com/pdf-reader/): app information, support and legal pages
+- [ListenFly on the App Store](https://apps.apple.com/app/listenfly/id6795153598)
+
+## Contact
+
+- Email: info@ayestech.com
