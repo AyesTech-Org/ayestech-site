@@ -514,12 +514,12 @@ def listenfly_product(compact: bool = False) -> str:
   <div>
     <div class="app"><img src="/assets/listenfly-icon.png" alt="ListenFly app icon" width="56" height="56"><div><b>ListenFly</b><span>iPhone app · built and operated by AyesTech</span></div></div>
     <h3 style="font-size:1.5rem">Your documents, read aloud – with AI voices that run on the phone.</h3>
-    <p class="muted">PDFs, e-books, Word files, web articles and scanned pages become natural audio. Hundreds of AI voices in 35 languages run entirely on the device, offline, with no account and no upload of the user's library. ListenFly is our reference for what on-device AI can do on consumer hardware.</p>
+    <p class="muted">PDFs, e-books, Word files, web articles and scanned pages become natural audio. Hundreds of AI voices in 35 languages run entirely on the device and work offline once downloaded, with no sign-up and no upload of the user's library. ListenFly is our reference for what on-device AI can do on consumer hardware.</p>
     <ul class="checks">
       <li>On-device neural text-to-speech in 35 languages</li>
       <li>Word-by-word highlighting, screen-off listening</li>
       <li>Camera scanning with text recognition</li>
-      <li>Privacy by design: no account, documents never leave the phone</li>
+      <li>Privacy by design: no sign-up, and with the free and Standard voices the text you listen to never leaves the phone</li>
     </ul>
     <div class="btn-row">
       <a class="btn btn-primary" href="{LISTENFLY_SITE}">Visit listenfly.ayestech.com</a>
@@ -690,7 +690,7 @@ def page_projects() -> str:
     <div class="grid grid-3" style="margin-top:18px">
       {card("ai", "The AI challenge", "Run neural text-to-speech for 35 languages and hundreds of voices on a phone, offline, with low latency and battery use acceptable for hours of listening.")}
       {card("chip", "The engineering", "Model packaging and on-device inference, background audio that survives screen-off, camera scanning with text recognition, and a cloud path for premium voices – all behind one calm interface.")}
-      {card("check", "The outcome", "Shipped on the App Store with a privacy-by-design architecture: no account, no server-side library, no reading tracking. Operated and updated continuously by the same team.")}
+      {card("check", "The outcome", "Shipped on the App Store with a privacy-by-design architecture: no sign-up, no document library on our servers, no document content in analytics. Operated and updated continuously by the same team.")}
     </div>
   </div>
 </section>
