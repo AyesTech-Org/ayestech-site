@@ -863,7 +863,7 @@ def page_listenfly() -> str:
         path="/pdf-reader/", body=body)
 
 
-# ---- Legal pages (text kept verbatim from the published versions) --------
+# ---- Legal pages (edit only with CEO approval) --------
 
 def legal_subnav(current: str) -> str:
     links = [("/pdf-reader/", "ListenFly"), ("/pdf-reader/privacy/", "Privacy Policy"), ("/pdf-reader/terms/", "Terms of Service"), ("/pdf-reader/support/", "Support")]
@@ -898,10 +898,10 @@ def legal_page(*, path: str, eyebrow: str, title: str, tagline: str, meta: str |
 def page_privacy() -> str:
     sections = [
         ("Who we are", f"<p>AyesTech — Süleyman Eskil<br>Contact: <a href=\"mailto:{EMAIL}\">{EMAIL}</a></p>"),
-        ("Data that stays on your device", """<p>The following is stored only on your device and is never collected or seen by us:</p>
+        ("Data that stays on your device", """<p>The following is stored on your device and is not collected or kept by us. The only exceptions are the optional cloud features described in section 3, which send content for processing at the moment you use them:</p>
 <ul>
 <li>Documents you add (PDF, EPUB, DOCX, text files) and pages you scan with the camera</li>
-<li>Text extracted from them, including text recognition (OCR) results</li>
+<li>Text extracted from them, including text recognition (OCR) results (recognised on your device unless you choose cloud text recognition; see section 3)</li>
 <li>Your reading progress — the page and sentence you stopped at</li>
 <li>Your settings (voice, language, speed, theme)</li>
 <li>A local diagnostic log used for troubleshooting</li>
@@ -912,14 +912,15 @@ def page_privacy() -> str:
 <p><strong>Standard:</strong> narration uses AI voices that run entirely on your device — the text you listen to never leaves it. The voice files are downloaded once from our own storage (Cloudflare R2); these downloads send no document content.</p>
 <p><strong>Premium:</strong> when you use HD cloud voices, only the passage about to be spoken is sent over an encrypted connection (HTTPS) to our server, and from there to Google Cloud Text-to-Speech. In this transfer:</p>
 <ul>
-<li>No name, e-mail, Apple Account or any user identifier is sent.</li>
+<li>No name, e-mail or Apple Account is sent with the text. The request carries only Apple's signed subscription record, explained below.</li>
 <li>The text is not logged or stored on our server; it is discarded once the audio is produced.</li>
 <li>Neither the text nor the audio is used for advertising, profiling or AI training.</li>
 <li>The generated audio is cached briefly on your device only, so replaying does not resend anything.</li>
 </ul>
-<p><strong>Scanned pages (Standard and Premium):</strong> if you use the cloud text-recognition option for a page that has no text layer, the page image is sent over HTTPS through our server to Google Cloud Vision to extract its text. The same rules apply: no identifier is sent, the image is not stored on our server, and it is never used for advertising, profiling or AI training. The on-device recognition option sends nothing.</p>
+<p><strong>Cloud text recognition (Standard and Premium, off by default):</strong> text in scanned or image-only pages is recognised on your device unless you switch to cloud text recognition in Settings. The free tier cannot use it. If you switch it on, the image of each page that needs recognition (including pages scanned with the camera) is sent over HTTPS through our server to Google Cloud Vision, together with the document's language as a hint. No name, e-mail or Apple Account is sent, the image is not stored on our server, and neither the image nor the recognised text is used for advertising, profiling or AI training. The recognised text is cached on your device so that a page is not sent twice. If cloud recognition fails, the app falls back to on-device recognition, which sends nothing.</p>
+<p><strong>Subscription check:</strong> requests to these cloud features carry Apple's signed record of your subscription so that we can confirm it is valid. This record contains a pseudonymous Apple transaction identifier and the product, but not your name, e-mail or payment details. We verify it and do not store it.</p>
 <p>To operate the service and prevent abuse, our infrastructure may keep standard technical request records (IP address, timestamp, error details) for a short period. These records never contain your document content.</p>"""),
-        ("Advertising (free tier only)", """<p>The free tier shows occasional full-screen ads served by Google AdMob, which may access your device advertising identifier (IDFA) and general device information for ad measurement and personalisation.</p>
+        ("Advertising (free tier only)", """<p>The free tier may show a full-screen ad when you open a document and shows a short ad about every 15 minutes of listening, plus optional rewarded ads. While the app is in the background, the break is a short audio message of our own that is built into the app. All other ads are served by Google AdMob, which may access your device advertising identifier (IDFA) and general device information for ad measurement and personalisation.</p>
 <p>If you decline the iOS App Tracking Transparency prompt, your advertising identifier is not used. You can change this any time in Settings › Privacy &amp; Security › Tracking. Any paid subscription removes ads entirely.</p>
 <p>AdMob privacy practices: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>"""),
         ("Usage analytics", """<p>To understand which features are used and where the app can be improved, the app sends anonymous usage events to Google Analytics for Firebase — for example which onboarding step was reached, how a document was added (file, scan, paste or web link), the document format and language, whether an optional rewarded ad was completed, and listening time in 5-minute steps.</p>
@@ -929,26 +930,29 @@ def page_privacy() -> str:
 <ul>
 <li>Your random account ID and, if you pick one, your username</li>
 <li>Your friends, friend requests and people you have blocked</li>
-<li>Your subscription status (whether you have an active plan), shown as a badge to friends</li>
+<li>Your subscription status (whether you have an active plan), shown as a badge to friends, and a one-way digest of your subscription's identifier, used only to limit how many accounts can show the same subscription's badge</li>
 <li>Reading stats and badges — <em>only</em> if you turn on sharing; all sharing is off by default</li>
 <li>If you link Sign in with Apple: a one-way digest of your Apple ID (never your name or e-mail), and a backup of your reading position per document (a one-way file fingerprint and the page number only) so you can recover it on a new device</li>
 <li>Reports you send about other users (a fixed reason, no free text)</li>
 </ul>
-<p>The content, titles and file names of your documents are never sent to our server; we cannot tell which documents you read. When you check whether a friend has the same document, only one-time salted fingerprints are exchanged, never titles or files. This data is used only to provide the social features; it is not used for advertising or sold.</p>
+<p>When you choose a username, its text is checked for inappropriate content by Google Cloud Natural Language on our behalf. To prevent abuse, our server also uses your IP address temporarily, for example to limit how many accounts can be created from one network.</p>
+<p>The social features never send the content, titles or file names of your documents to our server; we cannot tell which documents you read. When you check whether a friend has the same document, only one-time salted fingerprints are exchanged, never titles or files. This data is used only to provide the social features; it is not used for advertising or sold.</p>
 <p><strong>Deleting your account:</strong> in the app, go to Settings › Delete My Account. Your account, username, friends, stats, badges and backups are deleted from our server right away, your link with friends is removed on their side too, and your Sign in with Apple token is revoked. Optionally you can also delete your documents and reading data from this device, iCloud and your other devices. Reports you sent remain as moderation records, with your identity removed.</p>"""),
         ("Purchases", "<p>Subscriptions and top-ups are processed by Apple through the App Store. We never see, receive or store your payment details — we only learn whether your subscription is currently valid (used to unlock features and, for social features, your plan badge).</p>"),
-        ("Camera and photos", "<p>The camera opens only when you use the “Scan” feature, solely to turn a page into text. The captured image is processed on your device and stays there.</p>"),
+        ("Camera", "<p>The camera opens only when you use the “Scan” feature, solely to turn a page into text. Scanned pages are saved on your device as a document and recognised on your device. If you have switched on cloud text recognition (Standard and Premium), the page images are also sent for recognition as described in section 3.</p>"),
         ("Children", "<p>The app is not directed at children under 13 and does not knowingly collect data from them.</p>"),
         ("Your rights", f"<p>You can delete your social account and everything stored with it at any time in Settings › Delete My Account, without contacting us. You can also ask us for a copy of your data, a correction or deletion, or object to processing under the GDPR or KVKK by writing to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>; include your username so we can find your record.</p>"),
+        ("Website visitors", """<p>When you visit ayestech.com or listenfly.ayestech.com, we use Cloudflare Web Analytics to count visits and see which pages are used. It does not use cookies. Cloudflare processes standard request data, such as your IP address, browser type and the page visited, to produce aggregated statistics; we do not use it to identify you. Our legal basis is our legitimate interest in understanding and improving our websites. The ListenFly app does not use this service.</p>
+<p>Cloudflare privacy practices: <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a></p>"""),
         ("Changes", "<p>If this policy changes, the effective date above is updated and significant changes are announced in the app.</p>"),
     ]
     return legal_page(
         path="/pdf-reader/privacy/", eyebrow="Privacy policy", title="Privacy Policy",
         tagline="How ListenFly handles your data, explained plainly.",
-        meta="Effective: 21 August 2026 · Last updated: 11 December 2026",
-        summary="<strong>In short:</strong> ListenFly never uploads your documents to our servers, and never sends the content or titles of your documents for analytics. Your library, progress and settings stay on your device (and, if you turn on sync, in your own iCloud). The social features use a random account with no name or e-mail, which you can delete any time in the app. Only with Premium HD cloud voices is the text being spoken at that moment sent to our server to generate audio; on Standard and Premium, a scanned page can be sent for cloud text recognition if you choose that option.",
+        meta="Effective: 21 August 2026 · Last updated: 17 December 2026",
+        summary="<strong>In short:</strong> ListenFly keeps your library, reading progress and settings on your device (and, if you turn on sync, in your own iCloud). We do not store your documents, their titles or their file names on our servers, and we never send them for analytics. Two optional features send content off your device, only at the moment you use them: Premium HD cloud voices send the passage being read, and cloud text recognition (Standard and Premium, only if you switch it on in Settings) sends the image of a scanned page. Both pass through our server to Google for processing and are not stored by us. The social features use a random account with no name or e-mail, which you can delete any time in the app.",
         sections=sections,
-        description="ListenFly privacy policy: documents stay on your device, social account and how to delete it, what is sent for cloud narration and text recognition, advertising on the free tier, usage analytics, purchases, your rights.")
+        description="ListenFly privacy policy: documents stay on your device, social account and how to delete it, what is sent for cloud narration and text recognition, advertising on the free tier, usage analytics, purchases, website visits, your rights.")
 
 
 def page_terms() -> str:
@@ -989,12 +993,12 @@ def page_terms() -> str:
 def page_support() -> str:
     sections = [
         ("Which file types can it read?", "<p>PDF, EPUB, DOCX and plain text files. You can also scan paper pages with the camera, paste a web link, or paste text from the clipboard.</p>"),
-        ("Why is a scanned page or image-based PDF slow to open?", "<p>Those documents contain no embedded text, so each page goes through on-device text recognition (OCR). The first pass can take a few seconds; results are cached, so later openings are instant.</p>"),
+        ("Why is a scanned page or image-based PDF slow to open?", "<p>Those documents contain no embedded text, so each page goes through text recognition (OCR), on your device by default. Standard and Premium can optionally use cloud text recognition in Settings. The first pass can take a few seconds; results are cached on your device, so later openings are instant.</p>"),
         ("Playback stops when the screen turns off.", "<p>It should keep playing with the screen off. If it stops, check that the app is not restricted under Settings › ListenFly and that Low Power Mode is off.</p>"),
-        ("What is the difference between the free and paid tiers?", "<p>The free tier uses your device’s built-in voice: unlimited, works offline, shows occasional ads. Standard unlocks natural AI voices that run on your device in 35 languages, with unlimited listening and no ads. Premium adds HD cloud voices in every language with a weekly/monthly allowance and no ads. If your allowance runs out, keep listening with the on-device voice for free, or buy a one-time top-up.</p>"),
+        ("What is the difference between the free and paid tiers?", "<p>The free tier uses natural AI voices that run on your iPhone for up to 1.5 hours a day, with a short ad about every 15 minutes of listening and sometimes one when you open a document; an optional ad adds 30 extra minutes. After the daily limit, your device’s built-in voice continues without limit and works offline. Free keeps up to 3 documents, and each optional ad unlocks one more for good. Standard unlocks unlimited listening with on-device AI voices in 35 languages, unlimited documents, no ads and optional cloud text recognition for scanned pages. Premium adds HD cloud voices in every language with a weekly/monthly allowance and no ads. If your allowance runs out, keep listening with the on-device voice for free, or buy a one-time top-up.</p>"),
         ("How do I cancel my subscription?", "<p>On your iPhone go to Settings › (your name) › Subscriptions and select ListenFly. Cancellation takes effect at the end of the current period. Subscriptions are managed by Apple; for refunds use <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>.</p>"),
         ("My subscription doesn’t show up on my new phone.", "<p>Use Settings › Subscription › Restore Purchases inside the app, and make sure you are signed in with the Apple Account you purchased with.</p>"),
-        ("Are my books uploaded to the cloud?", "<p>No. Your documents stay on your device. Only while using Premium HD cloud voices is the passage being read sent for narration, with no identifier attached; Standard voices run on your device. See the <a href=\"/pdf-reader/privacy/\">Privacy Policy</a> for details.</p>"),
+        ("Are my books uploaded to the cloud?", "<p>No. Your documents, library and reading progress stay on your device (and in your own iCloud if you turn on sync). Two optional features send content to our server only at the moment you use them, without your name or e-mail: Premium HD cloud voices send the passage being read, and cloud text recognition (Standard and Premium, off by default) sends the image of a scanned page. We do not store either. The social features use a random account ID with no name or e-mail; you can delete it any time in Settings › Delete My Account. See the <a href=\"/pdf-reader/privacy/\">Privacy Policy</a> for details.</p>"),
     ]
     return legal_page(
         path="/pdf-reader/support/", eyebrow="Support", title="Support",
