@@ -975,17 +975,17 @@ def page_terms() -> str:
 <li>Use the app for any unlawful purpose</li>
 </ul>"""),
         ("Intellectual property", "<p>The app itself, its design and source code belong to AyesTech. Any documents and content you add to your library always remain yours — we claim no rights over them.</p>"),
-        ("Disclaimer of warranty", "<p>The app is provided “as is”. No warranty, express or implied, is given that it will be uninterrupted or error-free; in particular, the accuracy of cloud-based text recognition (OCR) and narration depends on third-party services (Apple Vision, Google Cloud Text-to-Speech).</p>"),
+        ("Disclaimer of warranty", "<p>The app is provided “as is”. No warranty, express or implied, is given that it will be uninterrupted or error-free; in particular, the accuracy of cloud-based text recognition (OCR) and narration depends on third-party services (Google Cloud Vision, Google Cloud Text-to-Speech).</p>"),
         ("Limitation of liability", "<p>To the extent permitted by applicable law, AyesTech is not liable for any indirect, incidental or consequential damages arising from use of the app.</p>"),
         ("Suspension and termination", "<p>If we determine that you have violated these terms, we may suspend or terminate your access to server-side services (cloud narration). On-device (free) use is unaffected by such a restriction, since it runs entirely on your device.</p>"),
-        ("Governing law", "<p>These terms are governed by the laws of the Republic of Türkiye. Apple’s standard Licensed Application End User License Agreement also applies to in-app purchases made through the App Store: <a href=\"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>"),
+        ("Governing law", "<p>These terms are governed by the laws of the Netherlands. If you use the app as a consumer, this does not take away the protection you have under the mandatory consumer law of the country where you live. Apple’s standard Licensed Application End User License Agreement also applies to in-app purchases made through the App Store: <a href=\"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>"),
         ("Changes", "<p>If these terms change, the effective date above is updated and significant changes are announced in the app.</p>"),
         ("Contact", f"<p>Questions: <a href=\"mailto:{EMAIL}\">{EMAIL}</a></p>"),
     ]
     return legal_page(
         path="/pdf-reader/terms/", eyebrow="Terms of service", title="Terms of Service",
         tagline="The rules that apply while you use ListenFly — kept plain.",
-        meta="Effective: 21 August 2026 · Last updated: 21 August 2026",
+        meta="Effective: 17 December 2026 · Last updated: 17 December 2026",
         summary=None, sections=sections,
         description="ListenFly terms of service: acceptance, purpose, subscriptions and purchases, acceptable use, intellectual property, warranty, liability, governing law.")
 
