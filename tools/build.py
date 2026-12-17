@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import html
+import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -274,6 +275,7 @@ def shell(*, title: str, description: str, path: str, body: str, extra_head: str
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/icon-192.png" type="image/png">
@@ -351,6 +353,46 @@ def shell(*, title: str, description: str, path: str, body: str, extra_head: str
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------------------
+# Structured data (only facts that are also visible on the site)
+# ---------------------------------------------------------------------------
+
+ORG_ID = f"{SITE}/#organization"
+AREA_SERVED = [
+    {"@type": "Country", "name": "Netherlands"},
+    {"@type": "Place", "name": "Europe"},
+    {"@type": "Country", "name": "United States"},
+    {"@type": "Country", "name": "Canada"},
+]
+
+
+def json_ld(data: dict) -> str:
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, indent=2)
+    return f'<script type="application/ld+json">\n{text.replace("<", "\\u003c")}\n</script>'
+
+
+def organization_ld() -> str:
+    return json_ld({
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": "AyesTech",
+        "url": f"{SITE}/",
+        "logo": f"{SITE}/assets/ayestech-logo.png",
+        "email": EMAIL,
+        "areaServed": AREA_SERVED,
+    })
+
+
+def services_ld() -> str:
+    # Service, not ProfessionalService: the latter is a LocalBusiness, which needs a postal address.
+    provider = {"@type": "Organization", "@id": ORG_ID, "name": "AyesTech", "url": f"{SITE}/"}
+    services = [
+        {"@type": "Service", "name": html.unescape(title), "url": f"{SITE}/services/", "provider": {"@id": ORG_ID}}
+        for _, title, _, _ in SERVICE_CARDS
+    ]
+    return json_ld({"@graph": [provider, *services]})
 
 
 # ---------------------------------------------------------------------------
@@ -585,7 +627,7 @@ def page_home() -> str:
     return shell(
         title="AyesTech – AI-integrated embedded, web and mobile product engineering",
         description="AyesTech designs and builds AI-integrated hardware, firmware, cloud and mobile products for automotive, medical and industrial companies. Senior team, milestone-based delivery, lower cost by design.",
-        path="/", body=body)
+        path="/", body=body, extra_head=organization_ld())
 
 
 def page_services() -> str:
@@ -620,7 +662,7 @@ def page_services() -> str:
     return shell(
         title="Services – AyesTech",
         description="Applied AI integration, embedded and connectivity, cloud/web/mobile, hardware design, testing and compliance, dedicated engineering pods. Three engagement models.",
-        path="/services/", body=body)
+        path="/services/", body=body, extra_head=services_ld())
 
 
 def page_projects() -> str:
@@ -781,11 +823,15 @@ def page_listenfly() -> str:
     body = f"""
 <section class="page-head">
   <div class="container">
-    <span class="eyebrow">Product</span>
+    <span class="eyebrow">App information and support</span>
     <h1>ListenFly</h1>
-    <p class="lead">An iPhone app by AyesTech that reads your documents aloud with natural AI voices running on the phone. The full product site, feature tour and plans are at <a href="{LISTENFLY_SITE}">listenfly.ayestech.com</a>.</p>
+    <p class="lead">An iPhone app by AyesTech that reads your documents aloud with natural AI voices running on the phone.</p>
+    <div class="panel" style="max-width:720px;margin-bottom:26px">
+      <p><strong>The product page is <a href="{LISTENFLY_SITE}">listenfly.ayestech.com</a>.</strong> Go there for the feature tour and plans.</p>
+      <p style="margin-bottom:0">This page is AyesTech's information and support page for the app: <a href="/pdf-reader/support/">support</a>, <a href="/pdf-reader/privacy/">privacy policy</a> and <a href="/pdf-reader/terms/">terms of service</a>.</p>
+    </div>
     <div class="btn-row">
-      <a class="btn btn-primary" href="{LISTENFLY_SITE}">Open the ListenFly site</a>
+      <a class="btn btn-primary" href="{LISTENFLY_SITE}">Open the ListenFly product site</a>
       <a class="btn btn-secondary" href="{APP_STORE}">Download on the App Store</a>
     </div>
   </div>
@@ -991,7 +1037,47 @@ def write_sitemap() -> None:
     today = _dt.date.today().isoformat()
     items = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n', encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+
+# Crawlers that are explicitly welcome, in addition to the general rule.
+AI_CRAWLERS = ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]
+
+
+def write_robots() -> None:
+    groups = "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in ["*", *AI_CRAWLERS])
+    (ROOT / "robots.txt").write_text(f"{groups}Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+
+def write_llms() -> None:
+    """Plain-text site summary for language models; repeats only what the pages say."""
+    services = "\n".join(f"- {html.unescape(title)}: {html.unescape(text)}" for _, title, text, _ in SERVICE_CARDS)
+    (ROOT / "llms.txt").write_text(f"""# AyesTech
+
+> AyesTech designs and builds AI-integrated hardware, firmware, cloud and mobile products for automotive, medical and industrial companies. It works from the Netherlands and serves clients across Europe, the United States and Canada.
+
+## Services
+
+{services}
+
+## Pages
+
+- [Services]({SITE}/services/): what AyesTech offers and the three engagement models
+- [Projects]({SITE}/projects/): automotive electronics, medical devices and industrial IoT project areas, plus the ListenFly case study
+- [About]({SITE}/about/): the company, its principles and leadership
+- [Contact]({SITE}/contact/): how to start a project
+
+## ListenFly
+
+ListenFly is an iPhone app built and operated by AyesTech. It reads PDFs, e-books, Word files, web articles and scanned pages aloud with on-device AI voices in 35 languages.
+
+- [ListenFly product site]({LISTENFLY_SITE}/): full product site, feature tour and plans
+- [ListenFly at AyesTech]({SITE}/pdf-reader/): app information, support and legal pages
+- [ListenFly on the App Store]({APP_STORE})
+
+## Contact
+
+- Email: {EMAIL}
+""", encoding="utf-8")
 
 
 def main() -> None:
@@ -1001,7 +1087,9 @@ def main() -> None:
         out.write_text(fn(), encoding="utf-8")
         print("wrote", rel)
     write_sitemap()
-    print("wrote sitemap.xml, robots.txt")
+    write_robots()
+    write_llms()
+    print("wrote sitemap.xml, robots.txt, llms.txt")
 
 
 if __name__ == "__main__":
